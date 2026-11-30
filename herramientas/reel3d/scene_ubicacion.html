@@ -403,6 +403,79 @@ function setCamera(t) {
 const LG = new THREE.Vector3(.06, .75, .22), LA = new THREE.Vector3(.75, .42, .05);
 let KW = '#39ff7a';
 
+// ---------- phone settings mock (contexto de configuración) ----------
+function rr(x, y, w, h, r) { o.beginPath(); o.roundRect(x, y, w, h, r); }
+function toggle(x, y, on, col) {
+  const k = clamp01(on);
+  rr(x, y, 92, 50, 25); o.fillStyle = k > .5 ? col : '#2a3530'; o.fill();
+  o.fillStyle = '#f2f5f3'; o.beginPath(); o.arc(x + 25 + k * 42, y + 25, 19, 0, 6.3); o.fill();
+}
+function row(y, label, sub) {
+  o.fillStyle = '#e8f2ec'; o.font = '600 30px "Fira Sans"'; o.textAlign = 'left'; o.fillText(label, PX + 34, y);
+  if (sub) { o.fillStyle = '#8fa69a'; o.font = '500 24px "Fira Sans"'; o.fillText(sub, PX + 34, y + 34); }
+  o.strokeStyle = 'rgba(143,166,154,.18)'; o.lineWidth = 2; o.beginPath(); o.moveTo(PX + 34, y + 62); o.lineTo(PX + PW - 34, y + 62); o.stroke();
+}
+const PW = 440, PH = 800; let PX = 600, PY = 560;
+function phoneUI(t) {
+  let scr = 0, t0 = 0, t1 = 0;
+  if (t > 18.9 && t < 23.8) { scr = 1; t0 = 18.9; t1 = 23.8; }
+  else if (t > 26.3 && t < 29.1) { scr = 2; t0 = 26.3; t1 = 29.1; }
+  else if (t > 29.9 && t < 34.1) { scr = 3; t0 = 29.9; t1 = 34.1; }
+  if (!scr) return;
+  const kin = ease(prog(t, t0, t0 + .45)), kout = ease(prog(t, t1 - .4, t1));
+  PX = 600 + (1 - kin) * 520 + kout * 520; PY = 560;
+  o.save(); o.globalAlpha = Math.min(kin, 1 - kout);
+  o.shadowColor = 'rgba(0,0,0,.7)'; o.shadowBlur = 50;
+  rr(PX - 14, PY - 14, PW + 28, PH + 28, 56); o.fillStyle = '#0b0d0e'; o.fill(); o.shadowBlur = 0;
+  rr(PX - 14, PY - 14, PW + 28, PH + 28, 56); o.strokeStyle = '#2b3236'; o.lineWidth = 4; o.stroke();
+  rr(PX, PY, PW, PH, 44); o.fillStyle = '#0d1512'; o.fill();
+  o.save(); rr(PX, PY, PW, PH, 44); o.clip();
+  // status + header
+  o.fillStyle = '#8fa69a'; o.font = '600 22px "Fira Sans"'; o.textAlign = 'left'; o.fillText('21:00', PX + 34, PY + 44);
+  o.textAlign = 'right'; o.fillText('● ● ▮', PX + PW - 34, PY + 44);
+  o.fillStyle = '#132019'; o.fillRect(PX, PY + 64, PW, 92);
+  o.textAlign = 'left'; o.fillStyle = '#39ff7a'; o.font = '800 34px "Fira Sans"';
+  const titles = ['', '‹  Canales', '‹  Canal principal', '‹  Posición'];
+  o.fillText(titles[scr], PX + 30, PY + 122);
+  const G = '#39ff7a', AM = '#ffb23e', RD = '#ff4a4a';
+  let y = PY + 220;
+  if (scr === 1) {
+    row(y, 'Nombre', null); o.textAlign = 'right'; o.fillStyle = '#e8f2ec'; o.font = '600 30px "Fira Sans"';
+    const typed = 'EQUIPO-1'.slice(0, Math.floor(prog(t, 19.6, 20.4) * 8));
+    o.fillText(prog(t, 19.6, 20.4) > 0 ? typed : 'LongFast', PX + PW - 34, y); o.textAlign = 'left';
+    y += 110; row(y, 'Clave (PSK)', null);
+    const kk = prog(t, 20.4, 21.0);
+    rr(PX + 30, y + 76, PW - 60, 70, 14); o.fillStyle = '#0a110e'; o.fill(); o.lineWidth = 3; o.strokeStyle = kk > .5 ? G : AM; o.stroke();
+    o.font = '700 28px "Fira Mono", monospace'; o.fillStyle = kk > .5 ? G : AM;
+    o.fillText(kk > .5 ? 'k9Xq…T2v= (256 bits)' : 'AQ==  (de fábrica)', PX + 52, y + 122);
+    y += 210; row(y, 'Posición', 'Solo tu equipo la descifra'); toggle(PX + PW - 126, y - 30, 1, G);
+    if (kk > .5) { o.fillStyle = G; o.font = '800 26px "Fira Sans"'; o.fillText('✓ CLAVE PROPIA', PX + 34, PY + PH - 50); }
+  } else if (scr === 2) {
+    row(y, 'Posición', 'Compartir en este canal'); toggle(PX + PW - 126, y - 30, 1, G);
+    y += 120; const off = prog(t, 26.9, 27.3);
+    row(y, 'Ubicación precisa', off > .5 ? 'Desactivada' : 'Tu punto exacto'); toggle(PX + PW - 126, y - 30, 1 - off, G);
+    y += 140; o.globalAlpha *= .4 + .6 * off;
+    o.fillStyle = '#e8f2ec'; o.font = '600 32px "Fira Sans"'; o.fillText('Precisión', PX + 34, y);
+    const ks = ease(prog(t, 27.3, 28.3)), sx0 = PX + 50, sw = PW - 100, sy = y + 60;
+    rr(sx0, sy - 5, sw, 10, 5); o.fillStyle = '#2a3530'; o.fill();
+    rr(sx0, sy - 5, sw * (.1 + .6 * ks), 10, 5); o.fillStyle = G; o.fill();
+    o.fillStyle = '#f2f5f3'; o.beginPath(); o.arc(sx0 + sw * (.1 + .6 * ks), sy, 18, 0, 6.3); o.fill();
+    o.fillStyle = G; o.font = '800 30px "Fira Sans"'; o.textAlign = 'center';
+    const dist = ['~10 m', '~45 m', '~180 m', '~700 m', '~1,5 km'][Math.min(4, Math.floor(ks * 4.99))];
+    o.fillText('Zona: ' + dist, PX + PW / 2, sy + 70); o.textAlign = 'left';
+  } else if (scr === 3) {
+    const k1 = prog(t, 30.8, 31.2), k2 = prog(t, 32.2, 32.6);
+    row(y, 'Intervalo de emisión', null); o.textAlign = 'right'; o.font = '800 32px "Fira Sans"'; o.fillStyle = k1 > .5 ? G : AM;
+    o.fillText(k1 > .5 ? '1 h' : '15 min', PX + PW - 34, y); o.textAlign = 'left';
+    y += 120; row(y, 'Modo inteligente', 'Solo si te mueves'); toggle(PX + PW - 126, y - 30, 1, G);
+    y += 120; row(y, 'GPS', k2 > .5 ? 'Apagado' : 'Encendido'); toggle(PX + PW - 126, y - 30, 1 - k2, G);
+    if (k2 > .5) { o.fillStyle = AM; o.font = '800 26px "Fira Sans"'; o.fillText('SIN POSICIÓN QUE EMITIR', PX + 34, PY + PH - 50); }
+  }
+  o.restore();
+  o.fillStyle = 'rgba(232,242,236,.8)'; o.font = '700 24px "Fira Sans"'; o.textAlign = 'center'; o.fillText('EN LA APP', PX + PW / 2, PY - 36); o.textAlign = 'start';
+  o.restore();
+}
+
 window.renderFrame = (t) => {
   setCamera(t);
   terrainMat.uniforms.uCam.value.copy(camera.position);
@@ -470,7 +543,7 @@ window.renderFrame = (t) => {
   }
   if (t > 29.1 && t < 34.1) {
     hudC('3 · FRECUENCIA', 330, 29.15, t, 56, G); hudC('MENOS A MENUDO', 450, 30.8, t, 44, G);
-    if (t > 32.3) hudC('O APAGADA', 560, 32.3, t, 44, AM);
+    if (t > 32.3) hudC('O APAGADA', 1580, 32.3, t, 44, AM);
   }
   if (t > 34.2 && t < 36.2) { hudC('TU EQUIPO TE VE', 330, 34.2, t, 60, G); hudC('LOS DEMÁS, NO', 450, 35.35, t, 60, RD); }
   const ke = prog(t, 36.2, 36.75);
@@ -481,6 +554,7 @@ window.renderFrame = (t) => {
     const k2 = prog(t, 37.2, 37.7); o.globalAlpha = k2; o.fillStyle = RD; o.shadowColor = 'rgba(255,74,74,.6)'; o.fillText('LOS DEMÁS, NO.', W / 2, H / 2 + 60 + (1 - k2) * 20);
     o.restore();
   }
+  phoneUI(t);
   if (t < 36.2) subtitles(t);
   o.font = '800 30px "Fira Sans"'; o.fillStyle = 'rgba(57,255,122,.75)'; o.textAlign = 'left'; o.fillText('MESHTACTICO', 54, 96); o.textAlign = 'start';
   return out.toDataURL('image/jpeg', .92);
