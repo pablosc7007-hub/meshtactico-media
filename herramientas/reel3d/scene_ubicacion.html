@@ -520,6 +520,7 @@ window.renderFrame = (t) => {
   composer.render();
   o.drawImage(renderer.domElement, 0, 0);
   o.fillStyle = vig; o.fillRect(0, 0, W, H); filmGrain(t);
+  if (window.CLEAN) return out.toDataURL('image/jpeg', .95);
   // ---- overlays ----
   const G = '#39ff7a', AM = '#ffb23e', RD = '#ff4a4a';
   if (t < 3.0) pill('TU NODO', nA.clone().add(V(0, .45, 0)), .7, t, G, -200);
