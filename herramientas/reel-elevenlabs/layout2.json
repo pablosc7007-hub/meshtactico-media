@@ -1,0 +1,21 @@
+{
+ "dur": 43.0,
+ "sub_y": 1430,
+ "highlight_words": ["LORA","CANTA","LEJOS"],
+ "cuts": [6.05, 12.95, 18.95, 25.15, 33.1, 38.5],
+ "scenes": [
+  {"kind": "ruido", "t0": 6.1, "t1": 12.9},
+  {"kind": "chirp", "t0": 13.0, "t1": 18.9},
+  {"kind": "bajo", "t0": 19.0, "t1": 25.1},
+  {"kind": "lento", "t0": 25.2, "t1": 33.05}
+ ],
+ "tags": [
+  {"t0": 3.84, "t1": 5.98, "label": "EL TRUCO DE LoRa", "y": 300},
+  {"t0": 6.16, "t1": 12.9, "label": "RUIDO", "y": 300, "col": [255,181,71]},
+  {"t0": 13.12, "t1": 18.9, "label": "CHIRP", "y": 300},
+  {"t0": 19.04, "t1": 25.1, "label": "BAJO EL RUIDO", "y": 300},
+  {"t0": 25.28, "t1": 33.05, "label": "LENTO = LEJOS", "y": 300},
+  {"t0": 33.28, "t1": 38.45, "label": "SIN COBERTURA", "y": 300}
+ ],
+ "endcard": {"t0": 38.5}
+}
