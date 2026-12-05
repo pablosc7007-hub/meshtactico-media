@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}
+@font-face{font-family:"BC";font-weight:700;src:url(BC700.ttf)}
+@font-face{font-family:"BC";font-weight:800;src:url(BC800.ttf)}
+@font-face{font-family:"Fira Sans";font-weight:500;src:url(fira-sans-latin-500-normal.woff2)}
+@font-face{font-family:"Fira Sans";font-weight:600;src:url(fira-sans-latin-600-normal.woff2)}
+@font-face{font-family:"Fira Sans";font-weight:700;src:url(fira-sans-latin-700-normal.woff2)}
+@font-face{font-family:"Fira Sans";font-weight:800;src:url(fira-sans-latin-800-normal.woff2)}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// MESHTACTICO · Reel POV (historia en chat). renderFrame(t) -> dataURL
+const W = 1080, H = 1920, c = document.getElementById('c'), o = c.getContext('2d');
+const G = '#39ff7a', AM = '#ffb23e', RD = '#ff4a4a', CY = '#3ee6ff', WH = '#f2f5f3', YL = '#ffd84a';
+const clamp01 = v => Math.min(1, Math.max(0, v));
+const prog = (t, a, b) => clamp01((t - a) / (b - a));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const back = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const rr = (x, y, w, h, r) => { o.beginPath(); o.roundRect(x, y, w, h, r); };
+let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---- background: topo lines drifting ----
+const topo = document.createElement('canvas'); topo.width = W; topo.height = H * 1.3;
+{ const x = topo.getContext('2d'); x.strokeStyle = 'rgba(57,255,122,.07)'; x.lineWidth = 2;
+  for (let k = 0; k < 9; k++) { const cx = rnd() * W, cy = rnd() * topo.height;
+    for (let i = 1; i < 12; i++) { x.beginPath(); x.ellipse(cx, cy, i * 46 * (1 + rnd() * .2), i * 30, rnd() * 3, 0, 6.3); x.stroke(); } } }
+function bg(t) {
+  o.fillStyle = '#060908'; o.fillRect(0, 0, W, H);
+  o.drawImage(topo, 0, -((t * 18) % (H * .3)));
+  const g = o.createRadialGradient(W / 2, H / 2, H * .2, W / 2, H / 2, H * .8); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.7)');
+  o.fillStyle = g; o.fillRect(0, 0, W, H);
+}
+
+// ---- caption (top, viral style: white on black box, keyword highlight) ----
+// CAPS: [t0, t1, lines] ; *word* = highlight
+const CAPS = [
+  [0.0, 1.5, ['POV: 4 amigos en la sierra']],
+  [1.5, 3.0, ['y *cero* cobertura']],
+  [3.0, 4.9, ['pero cada uno', 'llevaba *esto*']],
+  [4.9, 7.6, ['Rubén se separa', 'del grupo']],
+  [7.6, 10.4, ['su posición', 'llega *por radio*']],
+  [10.4, 13.6, ['Ana no tenía línea', 'con nosotros…']],
+  [13.6, 15.6, ['…y el mensaje', '*saltó* por el nodo de Rubén']],
+  [15.6, 17.4, ['nadie tenía señal.', 'nadie se *perdió.*']],
+];
+function caption(t) {
+  const cp = CAPS.find(c => t >= c[0] && t < c[1]); if (!cp) return;
+  const k = back(prog(t, cp[0], cp[0] + .22));
+  o.save(); o.translate(W / 2, 250); o.scale(.85 + .15 * k, .85 + .15 * k); o.globalAlpha = clamp01(k * 1.4);
+  cp[2].forEach((line, li) => {
+    const y = li * 112;
+    const parts = line.split(/(\*[^*]+\*)/).filter(Boolean).map(s => ({ txt: s.replace(/\*/g, ''), hl: s.startsWith('*') }));
+    o.font = '800 92px "BC"'; const total = parts.reduce((a, p) => a + o.measureText(p.txt).width, 0);
+    rr(-total / 2 - 30, y - 62, total + 60, 112, 16); o.fillStyle = 'rgba(0,0,0,.82)'; o.fill();
+    let x = -total / 2; o.textBaseline = 'middle';
+    for (const p of parts) {
+      const w = o.measureText(p.txt).width;
+      if (p.hl) { o.fillStyle = YL; rr(x - 8, y - 50, w + 16, 96, 10); o.fill(); o.fillStyle = '#0a0a0a'; }
+      else o.fillStyle = WH;
+      o.fillText(p.txt, x, y + 4); x += w;
+    }
+  });
+  o.restore();
+}
+
+// ---- phone ----
+const PX = 150, PY = 560, PW = 780, PH = 1300;
+function phoneFrame(dy) {
+  o.save(); o.translate(0, dy);
+  o.shadowColor = 'rgba(0,0,0,.8)'; o.shadowBlur = 60;
+  rr(PX - 18, PY - 18, PW + 36, PH + 80, 80); o.fillStyle = '#0b0d0e'; o.fill(); o.shadowBlur = 0;
+  rr(PX - 18, PY - 18, PW + 36, PH + 80, 80); o.strokeStyle = '#2b3236'; o.lineWidth = 5; o.stroke();
+  rr(PX, PY, PW, PH + 44, 64); o.fillStyle = '#0d1311'; o.fill();
+  o.restore();
+}
+function statusBar(t, dy) {
+  o.save(); o.translate(0, dy);
+  o.font = '600 34px "Fira Sans"'; o.fillStyle = '#c9d2cc'; o.textBaseline = 'middle'; o.textAlign = 'left';
+  o.fillText('11:42', PX + 54, PY + 56);
+  o.textAlign = 'right';
+  const blink = Math.floor(t * 3) % 2 === 0;
+  o.fillStyle = t < 4.9 ? (blink ? RD : '#a33') : '#8fa69a';
+  o.fillText(t < 4.9 ? 'SIN SERVICIO' : 'Sin servicio', PX + PW - 120, PY + 56);
+  // empty bars
+  for (let i = 0; i < 4; i++) { o.strokeStyle = '#8fa69a'; o.lineWidth = 3; o.strokeRect(PX + PW - 100 + i * 16, PY + 66 - (i + 1) * 9, 10, (i + 1) * 9); }
+  o.restore();
+}
+// generic SMS screen (failed message)
+function smsScreen(t, a) {
+  o.save(); o.globalAlpha = a;
+  o.fillStyle = '#16201c'; o.fillRect(PX, PY + 100, PW, 110);
+  o.fillStyle = WH; o.font = '700 40px "Fira Sans"'; o.textAlign = 'left'; o.fillText('Grupo sierra', PX + 50, PY + 158);
+  const k = back(prog(t, .5, .8));
+  if (k > 0) {
+    o.save(); o.translate(PX + PW - 60, PY + 330); o.scale(k, k);
+    o.font = '600 42px "Fira Sans"'; const txt = '¿Dónde estáis?'; const w = o.measureText(txt).width + 60;
+    rr(-w, -50, w, 100, 40); o.fillStyle = '#2a6df4'; o.fill(); o.fillStyle = WH; o.textAlign = 'right'; o.fillText(txt, -30, 4);
+    o.restore();
+  }
+  const kf = prog(t, 1.6, 1.8);
+  if (kf > 0) {
+    o.globalAlpha = a * kf; o.fillStyle = RD; o.font = '700 32px "Fira Sans"'; o.textAlign = 'right';
+    o.fillText('⚠ No enviado · sin conexión', PX + PW - 60, PY + 420);
+  }
+  o.restore();
+}
+// mesh chat screen
+const MSGS = [
+  // t, who, meta, text, mine
+  [5.15, 'Rubén', '1,8 km · directo', 'Me he desviado, estoy en el barranco', false],
+  [6.5, 'Tú', '', 'Pásame tu posición', true],
+  [9.0, 'Rubén', '1,8 km · directo', 'Ya os veo en el mapa. Voy', false],
+  [11.0, 'Ana', '3,2 km · vía nodo de Rubén', 'Yo no os veo, pero me llega todo', false],
+];
+function bubble(m, y, k) {
+  const [, who, meta, text, mine] = m;
+  o.save(); o.globalAlpha = clamp01(k * 1.5);
+  const maxW = PW - 200; o.font = '600 40px "Fira Sans"';
+  // wrap
+  const words = text.split(' '); const lines = []; let cur = '';
+  for (const w of words) { const tr = cur ? cur + ' ' + w : w; if (o.measureText(tr).width > maxW - 60) { lines.push(cur); cur = w; } else cur = tr; }
+  lines.push(cur);
+  const bw = Math.max(...lines.map(l => o.measureText(l).width)) + 60, bh = lines.length * 52 + (mine ? 40 : 96);
+  const x = mine ? PX + PW - 50 - bw : PX + 50;
+  o.translate(x + (mine ? bw : 0), y); o.scale(.8 + .2 * back(k), .8 + .2 * back(k)); o.translate(-(x + (mine ? bw : 0)), -y);
+  rr(x, y, bw, bh, 34); o.fillStyle = mine ? '#1d6b3c' : '#1b2622'; o.fill();
+  if (!mine) { o.strokeStyle = who === 'Ana' ? CY : G; o.lineWidth = 3; o.stroke(); }
+  o.textAlign = 'left'; o.textBaseline = 'alphabetic';
+  let ty = y + 58;
+  if (!mine) {
+    o.font = '800 32px "Fira Sans"'; o.fillStyle = who === 'Ana' ? CY : G; o.fillText(who, x + 30, ty);
+    o.font = '600 26px "Fira Sans"'; o.fillStyle = who === 'Ana' ? AM : '#8fa69a';
+    o.fillText(meta, x + 30 + o.measureText(who + '  ').width + 30, ty); ty += 56;
+  }
+  o.font = '600 40px "Fira Sans"'; o.fillStyle = WH;
+  lines.forEach((l, i) => o.fillText(l, x + 30, ty + i * 52 - (mine ? 0 : 0)));
+  o.restore();
+  return bh;
+}
+function mapCard(t, y) {
+  const k = back(prog(t, 7.7, 8.05)); if (k <= 0) return 0;
+  const x = PX + 50, w = PW - 100, h = 330;
+  o.save(); o.globalAlpha = clamp01(k * 1.5);
+  o.translate(x + w / 2, y + h / 2); o.scale(.85 + .15 * k, .85 + .15 * k); o.translate(-(x + w / 2), -(y + h / 2));
+  rr(x, y, w, h, 30); o.fillStyle = '#0a1a12'; o.fill(); o.strokeStyle = G; o.lineWidth = 3; o.stroke();
+  o.save(); rr(x, y, w, h, 30); o.clip();
+  o.strokeStyle = 'rgba(57,255,122,.22)'; o.lineWidth = 2;
+  for (let i = 1; i < 9; i++) { o.beginPath(); o.ellipse(x + w * .62, y + h * .4, i * 40, i * 24, .4, 0, 6.3); o.stroke(); }
+  const me = [x + w * .25, y + h * .72], rb = [x + w * .7, y + h * .3], an = [x + w * .9, y + h * .8];
+  // line me -> ruben (walking path)
+  const kp = prog(t, 9.0, 10.3);
+  o.strokeStyle = G; o.setLineDash([12, 10]); o.lineWidth = 4; o.beginPath(); o.moveTo(rb[0], rb[1]); o.lineTo(rb[0] + (me[0] - rb[0]) * kp, rb[1] + (me[1] - rb[1]) * kp); o.stroke(); o.setLineDash([]);
+  const dot = (p, col, lab, kk) => { if (kk <= 0) return; o.globalAlpha = clamp01(kk); const pulse = (t * 1.2) % 1; o.strokeStyle = col; o.lineWidth = 3; o.beginPath(); o.arc(p[0], p[1], 14 + pulse * 30, 0, 6.3); o.globalAlpha = (1 - pulse) * clamp01(kk); o.stroke(); o.globalAlpha = clamp01(kk); o.fillStyle = col; o.beginPath(); o.arc(p[0], p[1], 14, 0, 6.3); o.fill(); o.font = '800 30px "Fira Sans"'; o.fillText(lab, p[0] + 22, p[1] - 18); o.globalAlpha = 1; };
+  dot(me, WH, 'TÚ', 1);
+  const rp = [rb[0] + (me[0] - rb[0]) * kp * .35, rb[1] + (me[1] - rb[1]) * kp * .35];
+  dot(rp, G, 'RUBÉN', prog(t, 8.0, 8.3));
+  dot(an, CY, 'ANA', prog(t, 11.2, 11.5));
+  // hop line ana -> ruben -> me
+  const kh = prog(t, 13.6, 14.6);
+  if (kh > 0) {
+    o.strokeStyle = CY; o.lineWidth = 5; o.beginPath(); o.moveTo(an[0], an[1]);
+    const k1 = clamp01(kh * 2), k2 = clamp01(kh * 2 - 1);
+    o.lineTo(an[0] + (rp[0] - an[0]) * k1, an[1] + (rp[1] - an[1]) * k1);
+    if (k2 > 0) o.lineTo(rp[0] + (me[0] - rp[0]) * k2, rp[1] + (me[1] - rp[1]) * k2);
+    o.stroke();
+  }
+  o.restore();
+  o.restore();
+  return h;
+}
+function meshScreen(t, a) {
+  o.save(); o.globalAlpha = a;
+  o.fillStyle = '#0f2418'; o.fillRect(PX, PY + 100, PW, 110);
+  o.fillStyle = G; o.font = '800 40px "Fira Sans"'; o.textAlign = 'left'; o.textBaseline = 'alphabetic';
+  o.fillText('🔒 Canal SIERRA', PX + 50, PY + 158);
+  o.textAlign = 'right'; o.font = '700 30px "Fira Sans"'; o.fillStyle = '#8fa69a'; o.fillText('LoRa · 4 nodos', PX + PW - 50, PY + 158);
+  o.save(); rr(PX, PY + 210, PW, PH - 170, 0); o.clip();
+  // stack messages from top, scroll up when overflow
+  const items = [];
+  for (const m of MSGS) if (t >= m[0]) items.push({ kind: 'm', m, k: prog(t, m[0], m[0] + .25) });
+  if (t >= 7.7) items.splice(2, 0, { kind: 'map' });
+  // compute heights
+  let total = 0; const hs = items.map(it => it.kind === 'map' ? 360 : (it.m[4] ? 132 : 200) + (it.m[3].length > 30 ? 52 : 0));
+  total = hs.reduce((a, b) => a + b, 0);
+  const avail = PH - 230; const scroll = Math.max(0, total - avail);
+  let y = PY + 250 - scroll;
+  items.forEach((it, i) => {
+    if (it.kind === 'map') { mapCard(t, y); y += 360; }
+    else { bubble(it.m, y, it.k); y += hs[i]; }
+  });
+  o.restore();
+  o.restore();
+}
+// T-Echo drawing
+function techo(cx, cy, s, t) {
+  o.save(); o.translate(cx, cy); o.scale(s, s); o.rotate(Math.sin(t * 2) * .03);
+  o.shadowColor = 'rgba(57,255,122,.35)'; o.shadowBlur = 60;
+  rr(-150, -200, 300, 400, 40); o.fillStyle = '#1a1d1f'; o.fill(); o.shadowBlur = 0;
+  o.strokeStyle = '#353b3f'; o.lineWidth = 6; o.stroke();
+  // antenna
+  rr(70, -420, 34, 230, 14); o.fillStyle = '#111'; o.fill();
+  // e-ink
+  rr(-110, -160, 220, 220, 10); o.fillStyle = '#b9bdb2'; o.fill();
+  o.fillStyle = '#111'; o.font = '800 30px "Fira Sans"'; o.textAlign = 'center'; o.fillText('SIERRA', 0, -116);
+  o.fillRect(-90, -104, 180, 4);
+  o.font = '700 24px "Fira Sans"'; o.textAlign = 'left';
+  o.fillText('RUBÉN 1,8km', -92, -62); o.fillText('ANA   3,2km', -92, -26); o.fillText('GPS ✓  8sat', -92, 10);
+  // buttons
+  o.fillStyle = '#2a2f33'; [-60, 60].forEach(x => { o.beginPath(); o.arc(x, 130, 26, 0, 6.3); o.fill(); });
+  o.restore();
+}
+function flash(t, t0, col) { const k = prog(t, t0, t0 + .25); if (k <= 0 || k >= 1) return; o.save(); o.globalAlpha = (1 - k) * .5; o.fillStyle = col; o.fillRect(0, 0, W, H); o.restore(); }
+
+window.renderFrame = (t) => {
+  bg(t);
+  // shake on hook
+  const sh = t < .4 ? (1 - t / .4) * 14 : 0;
+  o.save(); o.translate((rnd() - .5) * sh, (rnd() - .5) * sh);
+  // phone enters from bottom at start, leaves during techo reveal, returns
+  let dy = (1 - ease(prog(t, 0, .35))) * 900;
+  dy += ease(prog(t, 3.0, 3.4)) * 1500 - ease(prog(t, 4.7, 5.1)) * 1500;
+  dy += ease(prog(t, 15.6, 16.0)) * 1500;
+  if (dy < 1400) {
+    phoneFrame(dy);
+    o.save(); o.translate(0, dy); rr(PX, PY, PW, PH + 44, 64); o.clip();
+    if (t < 4.9) smsScreen(t, 1); else meshScreen(t, 1);
+    statusBar(t, 0);
+    o.restore();
+  }
+  // T-Echo reveal
+  const kt = prog(t, 3.1, 3.5), ko = prog(t, 4.6, 4.95);
+  if (kt > 0 && ko < 1) {
+    techo(W / 2, 1180 + ko * 1200, back(kt) * 1.6, t);
+    if (t > 3.6) { o.save(); o.globalAlpha = prog(t, 3.6, 3.8) * (1 - ko); o.font = '800 64px "BC"'; o.fillStyle = G; o.textAlign = 'center'; o.fillText('NODO LORA · MESHTASTIC', W / 2, 1640 + ko * 1200); o.restore(); }
+  }
+  // final card
+  const kf = prog(t, 15.7, 16.1);
+  if (kf > 0) {
+    techo(W / 2, 1120, back(kf) * 1.35, t);
+    const k2 = back(prog(t, 16.2, 16.5));
+    o.save(); o.textAlign = 'center'; o.globalAlpha = clamp01(k2);
+    o.font = '800 80px "BC"'; o.fillStyle = WH; o.fillText('Se llama Meshtastic.', W / 2, 1520);
+    o.font = '800 62px "BC"'; o.fillStyle = G; o.fillText('El aparato: LilyGO T-Echo', W / 2, 1600);
+    o.restore();
+  }
+  o.restore();
+  flash(t, 0, RD); flash(t, 3.0, G); flash(t, 4.9, G); flash(t, 13.6, CY); flash(t, 15.6, WH);
+  caption(t);
+  if (t > 16.8) { // CTA
+    const k = back(prog(t, 16.8, 17.1));
+    o.save(); o.translate(W / 2, 1760); o.scale(k, k);
+    o.font = '800 64px "BC"'; const txt = 'COMENTA «NODO» Y TE DIGO CÓMO'; const w = o.measureText(txt).width + 70;
+    rr(-w / 2, -52, w, 104, 52); o.fillStyle = YL; o.fill(); o.fillStyle = '#0a0a0a'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText(txt, 0, 4);
+    o.restore();
+  }
+  o.font = '800 30px "Fira Sans"'; o.fillStyle = 'rgba(57,255,122,.75)'; o.textAlign = 'left'; o.textBaseline = 'alphabetic'; o.fillText('MESHTACTICO', 54, 96);
+  return c.toDataURL('image/jpeg', .92);
+};
+Promise.all(['700 40px "BC"', '800 40px "BC"', '500 40px "Fira Sans"', '600 40px "Fira Sans"', '700 40px "Fira Sans"', '800 40px "Fira Sans"'].map(f => document.fonts.load(f))).then(() => { window.READY = true; });
+</script></body></html>
