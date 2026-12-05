@@ -158,6 +158,10 @@ footer p{margin:0;max-width:60ch}
 .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:4px 0 20px}
 .tot b{font:700 26px "Chakra Petch",sans-serif;color:var(--ink)}
 .chip span:has(.sw){flex-direction:row;align-items:center}
+[hidden]{display:none!important}
+.paybox{display:grid;gap:12px;max-width:420px;transition:opacity .2s}
+.paybox.lock{opacity:.45;pointer-events:none}
+#ppBtn{min-height:45px}
 .cfgnote{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:14px 18px;color:var(--mute);font-size:15px}
 @media(max-width:900px){.shop{grid-template-columns:1fr}.gal{position:static}}
 </style>
@@ -231,7 +235,7 @@ footer p{margin:0;max-width:60ch}
     </div>
     <div class="buy">
       <h3>LilyGO T-Echo · 868 MHz</h3>
-      <p class="pz"><span id="shopPrice"></span><small>por unidad · envío incluido</small></p>
+      <p class="pz"><span id="shopPrice"></span><small>por unidad · IVA y envío incluidos</small></p>
       <p class="plazo" style="margin-top:10px">Entrega estimada: <span id="shopShip"></span></p>
       <ul class="ok-list">
         <li>Versión 868 MHz, la banda libre en Europa</li>
@@ -239,7 +243,7 @@ footer p{margin:0;max-width:60ch}
         <li>Compatible con Meshtastic: se configura gratis desde la app del móvil</li>
         <li>Incluye antena y cable USB-C</li>
       </ul>
-      <form id="shop" novalidate>
+      <div id="shop">
         <fieldset><legend>Color</legend><div class="chips">
           <label class="chip"><input type="radio" name="color" value="Negro" checked><span><i class="sw" style="background:#1b1d1c"></i>Negro</span></label>
           <label class="chip"><input type="radio" name="color" value="Gris"><span><i class="sw" style="background:#5d6260"></i>Gris</span></label>
@@ -249,23 +253,15 @@ footer p{margin:0;max-width:60ch}
         <fieldset><legend>Unidades</legend>
           <div class="stepper"><button type="button" id="sMinus" aria-label="Quitar una unidad">−</button><input type="number" id="sQty" name="unidades" value="2" min="1" max="20" inputmode="numeric" aria-label="Unidades"><button type="button" id="sPlus" aria-label="Añadir una unidad">+</button></div>
         </fieldset>
-        <div class="tot"><span>Total</span><b id="shopTotal"></b></div>
-        <div class="two">
-          <label class="f"><span class="lbl">Nombre y apellidos</span><input type="text" name="nombre" required maxlength="80" autocomplete="name"></label>
-          <label class="f"><span class="lbl">Email</span><input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+        <div class="tot"><span>Total <small style="color:var(--mute)">· IVA y envío incluidos</small></span><b id="shopTotal"></b></div>
+        <label class="consent"><input type="checkbox" id="shopOk"><span>He leído las <a href="#condiciones" style="color:var(--g)">condiciones de venta</a>.</span></label>
+        <div class="paybox" id="paybox">
+          <a class="btn pri" id="payCard" href="#" rel="noopener"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true" style="margin-right:10px"><rect x="1" y="1" width="20" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M1 5.5h20" stroke="currentColor" stroke-width="2.4"/></svg>Pagar con tarjeta</a>
+          <div id="ppBtn"></div>
         </div>
-        <label class="f"><span class="lbl">Dirección de envío</span><input type="text" name="direccion" required maxlength="160" autocomplete="street-address" placeholder="Calle, número, piso"></label>
-        <div class="two">
-          <label class="f"><span class="lbl">Código postal y ciudad</span><input type="text" name="ciudad" required maxlength="80" autocomplete="address-level2" placeholder="36001 Pontevedra"></label>
-          <label class="f"><span class="lbl">Teléfono <em>(para el transportista)</em></span><input type="tel" name="telefono" required maxlength="30" autocomplete="tel"></label>
-        </div>
-        <div class="hp" aria-hidden="true"><label>Web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <label class="consent"><input type="checkbox" name="consentimiento" value="sí" required><span>Acepto que MESHTACTICO use estos datos solo para gestionar y enviar este pedido. Tengo 14 días para devolverlo desde que lo recibo.</span></label>
-        <button class="btn pri" type="submit" id="shopSend">Hacer pedido</button>
-        <p class="small" id="shopMsg" role="alert" style="margin-top:10px">No pagas nada ahora: te enviamos el enlace de pago por email y el pedido sale en cuanto se confirma.</p>
-      </form>
-      <div class="res done" id="shopDone" hidden><h3>Pedido recibido</h3><p>Te escribimos a <b id="shopDoneMail"></b> con el resumen y el enlace de pago. En cuanto se confirme, sale tu pedido.</p></div>
-      <div class="res fail" id="shopFail" hidden><h3>No se ha podido enviar</h3><p>Copia el resumen y mándanoslo por Instagram; lo gestionamos igual.</p><textarea id="shopFailTxt" readonly aria-label="Resumen del pedido"></textarea><div class="cta"><button class="btn pri sm" type="button" id="shopCopy">Copiar resumen</button><a class="btn sec sm insta" href="https://www.instagram.com/meshtactico/" rel="noopener">Abrir Instagram</a><button class="btn sec sm" type="button" id="shopRetry">Volver</button></div></div>
+        <p class="small" id="shopMsg" role="alert" style="margin-top:10px">Pago seguro con PayPal o con tarjeta, sin necesidad de cuenta. La dirección de envío se pide en el pago.</p>
+      </div>
+      <div class="res done" id="shopDone" hidden><h3>Pago recibido</h3><p>Gracias. Te llega la confirmación por email y te avisamos cuando tu pedido salga, con el seguimiento del envío.</p></div>
       <p class="cfgnote"><b style="color:var(--ink)">Nodo suelto vs. red configurada.</b> El nodo suelto llega tal cual de fábrica. En la red configurada te lo dejamos con nombre, canal cifrado y roles, probado y con soporte.</p>
     </div>
   </div>
@@ -366,6 +362,7 @@ footer p{margin:0;max-width:60ch}
   <details><summary>¿Y si se desconfigura?</summary><p>Guardamos la configuración de cada red para restaurarla en minutos. Durante el seguimiento lo resolvemos contigo.</p></details>
   <details><summary>¿Puedo ampliar la red más adelante?</summary><p>Sí. Configuramos los nodos nuevos con el mismo canal para que se unan a tu red sin tocar nada.</p></details>
   <details><summary>¿Cuál es el plazo?</summary><p><span class="plazo-txt">3–4 semanas</span> desde que confirmas el pedido. Te lo indicamos cerrado en el presupuesto.</p></details>
+  <details id="condiciones"><summary>Condiciones de venta (tienda)</summary><p>Precio final con IVA y envío a España peninsular incluidos. El pedido se tramita al confirmarse el pago y se envía con seguimiento; plazo estimado indicado en la ficha. Tienes 14 días naturales desde la recepción para desistir de la compra sin dar explicaciones: escríbenos y te indicamos la devolución; te reembolsamos el importe en un máximo de 14 días. Garantía legal de 3 años. Para cualquier incidencia escríbenos por Instagram o a cercaniaconsultoria@gmail.com.</p></details>
 </div></section>
 
 <a id="fab" href="#pedido">Pedir presupuesto · desde 80&nbsp;€</a>
@@ -582,48 +579,56 @@ document.addEventListener('click',function(){setTimeout(upd,50)});upd();
 </script>
 <script>
 {
-const SHOP = {precio: 74.90, envio: '7–15 días', endpoint: 'https://api.web3forms.com/submit', accessKey: '6618c9b6-9849-4d86-8005-6072f7405e36'};
+const SHOP = {
+  precio: 74.90, envio: '7–15 días',
+  stripe: {Negro: 'STRIPE_NEGRO', Gris: 'STRIPE_GRIS', Coyote: 'STRIPE_COYOTE', Blanco: 'STRIPE_BLANCO'},
+  paypalClientId: 'BAAHmfgN6xT16FRTOoAq3x86y1S1S0N-sgRcG-rnQcVNVHphQGdSxqtZDx90Dk3FrH_8GRp-SWh1OqcN5I',
+  endpoint: 'https://api.web3forms.com/submit', accessKey: '6618c9b6-9849-4d86-8005-6072f7405e36'
+};
 const eur = v => v.toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
 const $ = id => document.getElementById(id);
 $('shopPrice').textContent = eur(SHOP.precio); $('shopShip').textContent = SHOP.envio;
 const main = $('galMain');
 $('thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
   main.src = b.querySelector('img').src; document.querySelectorAll('#thumbs button').forEach(x => x.setAttribute('aria-current', x === b)); });
-const f = $('shop'), q = $('sQty');
+const q = $('sQty'), ok = $('shopOk'), box = $('paybox'), msg = $('shopMsg');
 const cl = v => Math.max(1, Math.min(20, parseInt(v, 10) || 1));
-const upd = () => { q.value = cl(q.value); $('shopTotal').textContent = eur(q.value * SHOP.precio); };
+const color = () => (document.querySelector('#shop input[name=color]:checked') || {}).value || 'Negro';
+const n = () => cl(q.value);
+const upd = () => { q.value = n(); $('shopTotal').textContent = eur(n() * SHOP.precio); box.classList.toggle('lock', !ok.checked);
+  $('payCard').href = SHOP.stripe[color()] + '?client_reference_id=' + color() + '-' + n(); };
 $('sMinus').onclick = () => { q.value = cl(+q.value - 1); upd(); };
 $('sPlus').onclick = () => { q.value = cl(+q.value + 1); upd(); };
-q.addEventListener('change', upd); upd();
-const msg = $('shopMsg'), btn = $('shopSend');
-f.addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!f.checkValidity()){ const bad = f.querySelector(':invalid'); msg.style.color = '#ff8c42';
-    msg.textContent = bad && bad.name === 'consentimiento' ? 'Marca la casilla para poder gestionar el pedido.' : 'Revisa los datos de envío y el email.'; if (bad) bad.focus(); return; }
-  const fd = new FormData(f); if (fd.get('website')) return;
-  const n = cl(fd.get('unidades')), total = eur(n * SHOP.precio);
-  const rows = [['Producto', 'LilyGO T-Echo 868 MHz'], ['Color', fd.get('color')], ['Unidades', n], ['Total', total], ['Nombre', fd.get('nombre')], ['email', fd.get('email')], ['Teléfono', fd.get('telefono')], ['Dirección', fd.get('direccion')], ['CP y ciudad', fd.get('ciudad')]];
-  const body = new FormData();
-  body.append('access_key', SHOP.accessKey);
-  body.append('subject', `🛒 PEDIDO TIENDA: ${n} × T-Echo ${fd.get('color')} · ${total} · ${fd.get('nombre')}`);
-  body.append('from_name', 'Tienda MESHTACTICO');
-  rows.forEach(([k, v]) => body.append(k, String(v)));
-  body.append('Privacidad', 'Aceptada');
-  btn.disabled = true; btn.textContent = 'Enviando…'; msg.style.color = '';
-  try {
-    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
-    const res = await fetch(SHOP.endpoint, {method: 'POST', body, signal: ctl.signal}); clearTimeout(t);
-    const j = await res.json().catch(() => ({}));
-    if (!res.ok || j.success === false) throw new Error('HTTP ' + res.status);
-    $('shopDoneMail').textContent = fd.get('email'); f.hidden = true; $('shopDone').hidden = false;
-    try { window.mtTrack && mtTrack('InitiateCheckout', {value: +(n * SHOP.precio).toFixed(2), currency: 'EUR', num_items: n}); } catch (x) {}
-  } catch (err) {
-    $('shopFailTxt').value = 'Pedido MESHTACTICO\n' + rows.map(([k, v]) => `${k}: ${v}`).join('\n');
-    f.hidden = true; $('shopFail').hidden = false;
-  } finally { btn.disabled = false; btn.textContent = 'Hacer pedido'; }
-});
-$('shopCopy').onclick = async ev => { try { await navigator.clipboard.writeText($('shopFailTxt').value); ev.currentTarget.textContent = 'Copiado'; } catch (x) { $('shopFailTxt').select(); } };
-$('shopRetry').onclick = () => { $('shopFail').hidden = true; f.hidden = false; };
+$('shop').addEventListener('change', upd); upd();
+const stripeOn = !/^STRIPE_/.test(SHOP.stripe.Negro); $('payCard').hidden = !stripeOn;
+box.addEventListener('click', e => { if (!ok.checked){ e.preventDefault(); msg.style.color = '#ff8c42'; msg.textContent = 'Marca que has leído las condiciones de venta para pagar.'; } }, true);
+ok.addEventListener('change', () => { msg.style.color = ''; });
+$('payCard').addEventListener('click', () => { try { window.mtTrack && mtTrack('InitiateCheckout', {value: +(n() * SHOP.precio).toFixed(2), currency: 'EUR', num_items: n()}); } catch (x) {} });
+function notify(d){ const b = new FormData(); b.append('access_key', SHOP.accessKey);
+  b.append('subject', `💶 PAGADO PayPal: ${d.n} × T-Echo ${d.color} · ${eur(d.total)}`); b.append('from_name', 'Tienda MESHTACTICO');
+  Object.entries(d.campos).forEach(([k, v]) => b.append(k, String(v || '—')));
+  return fetch(SHOP.endpoint, {method: 'POST', body: b}).catch(() => {}); }
+const s = document.createElement('script');
+s.src = `https://www.paypal.com/sdk/js?client-id=${SHOP.paypalClientId}&currency=EUR&locale=es_ES&disable-funding=sepa,mybank,sofort,paylater`;
+s.onload = () => paypal.Buttons({
+  style: {layout: 'vertical', color: 'gold', shape: 'rect', height: 48, label: 'paypal'},
+  createOrder: (data, actions) => { const units = n(), c = color(), unit = SHOP.precio.toFixed(2);
+    return actions.order.create({intent: 'CAPTURE', purchase_units: [{description: `LilyGO T-Echo 868 MHz · ${c}`, custom_id: `${c}-${units}`,
+      amount: {currency_code: 'EUR', value: (units * SHOP.precio).toFixed(2), breakdown: {item_total: {currency_code: 'EUR', value: (units * SHOP.precio).toFixed(2)}}},
+      items: [{name: `LilyGO T-Echo 868 MHz ${c}`, quantity: String(units), unit_amount: {currency_code: 'EUR', value: unit}}]}],
+      application_context: {shipping_preference: 'GET_FROM_FILE', brand_name: 'MESHTACTICO'}}); },
+  onApprove: (data, actions) => actions.order.capture().then(o => {
+    const pu = o.purchase_units[0], sh = pu.shipping || {}, ad = sh.address || {}, units = n(), c = color();
+    notify({n: units, color: c, total: units * SHOP.precio, campos: {'Producto': 'LilyGO T-Echo 868 MHz', 'Color': c, 'Unidades': units, 'Total': eur(units * SHOP.precio),
+      'Nombre': (sh.name || {}).full_name, 'email': (o.payer || {}).email_address, 'Dirección': [ad.address_line_1, ad.address_line_2].filter(Boolean).join(', '),
+      'CP y ciudad': [ad.postal_code, ad.admin_area_2, ad.admin_area_1].filter(Boolean).join(' '), 'País': ad.country_code, 'ID PayPal': o.id}});
+    try { window.mtTrack && mtTrack('Purchase', {value: +(units * SHOP.precio).toFixed(2), currency: 'EUR', num_items: units}); } catch (x) {}
+    $('shop').hidden = true; $('shopDone').hidden = false; }),
+  onError: () => { msg.style.color = '#ff8c42'; msg.textContent = 'PayPal no ha podido completar el pago. Prueba otra vez o paga con tarjeta.'; }
+}).render('#ppBtn');
+document.head.appendChild(s);
+if (new URLSearchParams(location.search).get('pago') === 'ok'){ $('shop').hidden = true; $('shopDone').hidden = false;
+  try { window.mtTrack && mtTrack('Purchase', {currency: 'EUR'}); } catch (x) {} setTimeout(() => $('tienda').scrollIntoView(), 300); }
 }
 </script>
 </body>
