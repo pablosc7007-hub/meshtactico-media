@@ -45,8 +45,10 @@ const CAPS = [
   [15.6, 17.4, ['nadie tenía señal.', 'nadie se *perdió.*']],
   [17.4, 30, ['y lo tienes por *80 €*', 'en la web del perfil']],
 ];
-function caption(t) {
-  const cp = CAPS.find(c => t >= c[0] && t < c[1]); if (!cp) return;
+function caption2(tv) { caption(0, [3.9, 99, ['y cuesta *80 €*', 'lo tienes en mi web']]); }
+function caption(t, forced) {
+  const cp = forced || CAPS.find(c => t >= c[0] && t < c[1]); if (!cp) return;
+  if (forced) t = 3.9 + 0.3;
   const k = back(prog(t, cp[0], cp[0] + .22));
   o.save(); o.translate(W / 2, 250); o.scale(.85 + .15 * k, .85 + .15 * k); o.globalAlpha = clamp01(k * 1.4);
   cp[2].forEach((line, li) => {
@@ -213,8 +215,10 @@ function techo(cx, cy, s, t) {
 }
 function flash(t, t0, col) { const k = prog(t, t0, t0 + .25); if (k <= 0 || k >= 1) return; o.save(); o.globalAlpha = (1 - k) * .5; o.fillStyle = col; o.fillRect(0, 0, W, H); o.restore(); }
 
-window.renderFrame = (t) => {
-  bg(t);
+const HOLD0 = 4.5, HOLD = 1.5;
+window.renderFrame = (tv) => {
+  const t = tv < HOLD0 ? tv : tv < HOLD0 + HOLD ? HOLD0 : tv - HOLD;
+  bg(tv);
   // shake on hook
   const sh = t < .4 ? (1 - t / .4) * 14 : 0;
   o.save(); o.translate((rnd() - .5) * sh, (rnd() - .5) * sh);
@@ -234,6 +238,14 @@ window.renderFrame = (t) => {
   if (kt > 0 && ko < 1) {
     techo(W / 2, 1180 + ko * 1200, back(kt) * 1.6, t);
     if (t > 3.6) { o.save(); o.globalAlpha = prog(t, 3.6, 3.8) * (1 - ko); o.font = '800 64px "BC"'; o.fillStyle = G; o.textAlign = 'center'; o.fillText('NODO LORA · MESHTASTIC', W / 2, 1640 + ko * 1200); o.restore(); }
+    const kb = back(prog(tv, 3.7, 4.0));
+    if (kb > 0) {
+      o.save(); o.globalAlpha = clamp01(kb * 1.5) * (1 - ko); o.translate(820, 830 + ko * 1200); o.rotate(-.12 + Math.sin(tv * 3) * .03); o.scale(kb, kb);
+      rr(-170, -95, 340, 190, 30); o.fillStyle = YL; o.shadowColor = 'rgba(255,216,74,.6)'; o.shadowBlur = 40; o.fill(); o.shadowBlur = 0;
+      o.fillStyle = '#0a0a0a'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.font = '800 130px "BC"'; o.fillText('80 €', 0, 8);
+      o.restore();
+      if (tv > 4.3) { o.save(); o.globalAlpha = prog(tv, 4.3, 4.6) * (1 - ko); o.textAlign = 'center'; o.font = '700 50px "BC"'; o.fillStyle = WH; o.fillText('IVA y envío incluidos · web en el perfil', W / 2, 1730 + ko * 1200); o.restore(); }
+    }
   }
   // final card
   const kf = prog(t, 15.7, 16.1);
@@ -253,7 +265,7 @@ window.renderFrame = (t) => {
   }
   o.restore();
   flash(t, 0, RD); flash(t, 3.0, G); flash(t, 4.9, G); flash(t, 13.6, CY); flash(t, 15.6, WH);
-  caption(t);
+  if (tv >= 3.9 && tv < 6.4) caption2(tv); else caption(t);
   if (t > 18.3) { // CTA
     const k = back(prog(t, 18.3, 18.6));
     o.save(); o.translate(W / 2, 1760); o.scale(k, k);
