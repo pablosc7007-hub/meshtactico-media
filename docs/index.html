@@ -233,7 +233,7 @@ footer p{margin:0;max-width:60ch}
           <a class="btn pri" id="payCard" href="#" rel="noopener"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true" style="margin-right:10px"><rect x="1" y="1" width="20" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M1 5.5h20" stroke="currentColor" stroke-width="2.4"/></svg>Pagar con tarjeta</a>
           <div id="ppBtn"></div>
         </div>
-        <p class="small" id="shopMsg" role="alert" style="margin-top:10px">Pago seguro con PayPal o con tarjeta, sin necesidad de cuenta. La dirección de envío se pide en el pago.</p>
+        <p class="small" id="shopMsg" role="alert" style="margin-top:10px">Pago seguro con tarjeta, Apple Pay o Google Pay (Stripe) o con PayPal. La dirección de envío se pide en el pago.</p>
       </div>
       <div class="res done" id="shopDone" hidden><h3>Pago recibido</h3><p>Gracias. Te llega la confirmación por email y te avisamos cuando tu pedido salga, con el seguimiento del envío.</p></div>
       <p class="cfgnote"><b style="color:var(--ink)">¿Lo quieres listo para encender?</b> El nodo llega tal cual de fábrica. Si prefieres que te lo dejemos con nombre, canal cifrado y roles, probado y con soporte, <a href="#pedido" style="color:var(--g)">pide presupuesto de red configurada</a>.</p>
@@ -585,7 +585,7 @@ document.addEventListener('click',function(){setTimeout(upd,50)});upd();
 {
 const SHOP = {
   precio: 80, envio: '7–15 días',
-  stripe: {Negro: 'STRIPE_NEGRO', Gris: 'STRIPE_GRIS', Coyote: 'STRIPE_COYOTE', Blanco: 'STRIPE_BLANCO'},
+  stripe: {Negro: 'https://buy.stripe.com/8x2cN52OEfE2gUJ9Xp43S00', Gris: 'https://buy.stripe.com/9B6cN5dtibnMawledF43S01', Coyote: 'https://buy.stripe.com/fZubJ1ah64Zo5c11qT43S02', Blanco: 'https://buy.stripe.com/eVq3cv60QdvUawlb1t43S03'},
   paypalClientId: 'BAAHmfgN6xT16FRTOoAq3x86y1S1S0N-sgRcG-rnQcVNVHphQGdSxqtZDx90Dk3FrH_8GRp-SWh1OqcN5I',
   endpoint: 'https://api.web3forms.com/submit', accessKey: '6618c9b6-9849-4d86-8005-6072f7405e36'
 };
