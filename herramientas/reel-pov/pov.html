@@ -43,6 +43,7 @@ const CAPS = [
   [10.4, 13.6, ['Ana no tenía línea', 'con nosotros…']],
   [13.6, 15.6, ['…y el mensaje', '*saltó* por el nodo de Rubén']],
   [15.6, 17.4, ['nadie tenía señal.', 'nadie se *perdió.*']],
+  [17.4, 30, ['y lo tienes por *80 €*', 'en la web del perfil']],
 ];
 function caption(t) {
   const cp = CAPS.find(c => t >= c[0] && t < c[1]); if (!cp) return;
@@ -109,9 +110,9 @@ function smsScreen(t, a) {
 const MSGS = [
   // t, who, meta, text, mine
   [5.15, 'Rubén', '1,8 km · directo', 'Me he desviado, estoy en el barranco', false],
-  [6.5, 'Tú', '', 'Pásame tu posición', true],
-  [9.0, 'Rubén', '1,8 km · directo', 'Ya os veo en el mapa. Voy', false],
-  [11.0, 'Ana', '3,2 km · vía nodo de Rubén', 'Yo no os veo, pero me llega todo', false],
+  [7.3, 'Tú', '', 'Pásame tu posición', true],
+  [9.2, 'Rubén', '1,8 km · directo', 'Ya os veo en el mapa. Voy', false],
+  [11.3, 'Ana', '3,2 km · vía nodo de Rubén', 'Yo no os veo, pero me llega todo', false],
 ];
 function bubble(m, y, k) {
   const [, who, meta, text, mine] = m;
@@ -139,7 +140,7 @@ function bubble(m, y, k) {
   return bh;
 }
 function mapCard(t, y) {
-  const k = back(prog(t, 7.7, 8.05)); if (k <= 0) return 0;
+  const k = back(prog(t, 8.3, 8.65)); if (k <= 0) return 0;
   const x = PX + 50, w = PW - 100, h = 330;
   o.save(); o.globalAlpha = clamp01(k * 1.5);
   o.translate(x + w / 2, y + h / 2); o.scale(.85 + .15 * k, .85 + .15 * k); o.translate(-(x + w / 2), -(y + h / 2));
@@ -149,13 +150,13 @@ function mapCard(t, y) {
   for (let i = 1; i < 9; i++) { o.beginPath(); o.ellipse(x + w * .62, y + h * .4, i * 40, i * 24, .4, 0, 6.3); o.stroke(); }
   const me = [x + w * .25, y + h * .72], rb = [x + w * .7, y + h * .3], an = [x + w * .9, y + h * .8];
   // line me -> ruben (walking path)
-  const kp = prog(t, 9.0, 10.3);
+  const kp = prog(t, 9.2, 10.5);
   o.strokeStyle = G; o.setLineDash([12, 10]); o.lineWidth = 4; o.beginPath(); o.moveTo(rb[0], rb[1]); o.lineTo(rb[0] + (me[0] - rb[0]) * kp, rb[1] + (me[1] - rb[1]) * kp); o.stroke(); o.setLineDash([]);
   const dot = (p, col, lab, kk) => { if (kk <= 0) return; o.globalAlpha = clamp01(kk); const pulse = (t * 1.2) % 1; o.strokeStyle = col; o.lineWidth = 3; o.beginPath(); o.arc(p[0], p[1], 14 + pulse * 30, 0, 6.3); o.globalAlpha = (1 - pulse) * clamp01(kk); o.stroke(); o.globalAlpha = clamp01(kk); o.fillStyle = col; o.beginPath(); o.arc(p[0], p[1], 14, 0, 6.3); o.fill(); o.font = '800 30px "Fira Sans"'; o.fillText(lab, p[0] + 22, p[1] - 18); o.globalAlpha = 1; };
   dot(me, WH, 'TÚ', 1);
   const rp = [rb[0] + (me[0] - rb[0]) * kp * .35, rb[1] + (me[1] - rb[1]) * kp * .35];
-  dot(rp, G, 'RUBÉN', prog(t, 8.0, 8.3));
-  dot(an, CY, 'ANA', prog(t, 11.2, 11.5));
+  dot(rp, G, 'RUBÉN', prog(t, 8.5, 8.8));
+  dot(an, CY, 'ANA', prog(t, 11.5, 11.8));
   // hop line ana -> ruben -> me
   const kh = prog(t, 13.6, 14.6);
   if (kh > 0) {
@@ -179,7 +180,7 @@ function meshScreen(t, a) {
   // stack messages from top, scroll up when overflow
   const items = [];
   for (const m of MSGS) if (t >= m[0]) items.push({ kind: 'm', m, k: prog(t, m[0], m[0] + .25) });
-  if (t >= 7.7) items.splice(2, 0, { kind: 'map' });
+  if (t >= 8.3) items.splice(2, 0, { kind: 'map' });
   // compute heights
   let total = 0; const hs = items.map(it => it.kind === 'map' ? 360 : (it.m[4] ? 132 : 200) + (it.m[3].length > 30 ? 52 : 0));
   total = hs.reduce((a, b) => a + b, 0);
@@ -240,17 +241,23 @@ window.renderFrame = (t) => {
     techo(W / 2, 1120, back(kf) * 1.35, t);
     const k2 = back(prog(t, 16.2, 16.5));
     o.save(); o.textAlign = 'center'; o.globalAlpha = clamp01(k2);
+    const kp = prog(t, 17.4, 17.7); o.globalAlpha = clamp01(k2) * (1 - kp);
     o.font = '800 80px "BC"'; o.fillStyle = WH; o.fillText('Se llama Meshtastic.', W / 2, 1520);
     o.font = '800 62px "BC"'; o.fillStyle = G; o.fillText('El aparato: LilyGO T-Echo', W / 2, 1600);
+    if (kp > 0) {
+      const k3 = back(prog(t, 17.4, 17.75)); o.globalAlpha = clamp01(kp * 1.5);
+      o.save(); o.translate(W / 2, 1530); o.scale(k3, k3); o.font = '800 200px "BC"'; o.fillStyle = G; o.shadowColor = 'rgba(57,255,122,.6)'; o.shadowBlur = 40; o.fillText('80 €', 0, 0); o.restore();
+      o.globalAlpha = prog(t, 17.9, 18.2); o.font = '700 50px "BC"'; o.fillStyle = WH; o.fillText('IVA y envío incluidos', W / 2, 1640);
+    }
     o.restore();
   }
   o.restore();
   flash(t, 0, RD); flash(t, 3.0, G); flash(t, 4.9, G); flash(t, 13.6, CY); flash(t, 15.6, WH);
   caption(t);
-  if (t > 16.8) { // CTA
-    const k = back(prog(t, 16.8, 17.1));
+  if (t > 18.3) { // CTA
+    const k = back(prog(t, 18.3, 18.6));
     o.save(); o.translate(W / 2, 1760); o.scale(k, k);
-    o.font = '800 64px "BC"'; const txt = 'COMENTA «NODO» Y TE DIGO CÓMO'; const w = o.measureText(txt).width + 70;
+    o.font = '800 64px "BC"'; const txt = 'ENLACE EN EL PERFIL ↑'; const w = o.measureText(txt).width + 70;
     rr(-w / 2, -52, w, 104, 52); o.fillStyle = YL; o.fill(); o.fillStyle = '#0a0a0a'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText(txt, 0, 4);
     o.restore();
   }
