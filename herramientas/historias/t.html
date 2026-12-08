@@ -18,7 +18,8 @@ svg{position:absolute;inset:0;opacity:.35}
 const d=JSON.parse(decodeURIComponent(location.hash.slice(1)));
 let s='<svg width="1080" height="1920">';for(let i=0;i<26;i++){let y=80+i*72,p=`M-20 ${y}`;for(let x=0;x<=1100;x+=60){p+=` L${x} ${(y+Math.sin(x/170+i*.7)*38+Math.sin(x/61+i)*9).toFixed(1)}`}s+=`<path d="${p}" fill="none" stroke="#2fbf63" stroke-width="2"/>`}s+='</svg>';
 let h=s+'<div class="brand">MESHTACTICO</div><div class="c"><div class="k">'+d[3]+'</div>';
-if(d[2]=='q'){h+='<div class="h">'+d[4]+'</div><div class="lab">Respóndeme aquí abajo 👇</div><div class="box">'+d[5]+'</div></div><div class="foot" style="color:#3cf57a">'+d[6]+'</div>';}
+if(d[2]=='v'){h+='<div class="a" style="font-size:96px">'+d[4]+'</div><div class="p">'+d[5]+'</div></div><div class="foot" style="color:'+(d[1]=='1330'?'#3cf57a':'#e9efe9')+'">'+d[6]+'</div>';}
+else if(d[2]=='q'){h+='<div class="h">'+d[4]+'</div><div class="lab">Respóndeme aquí abajo 👇</div><div class="box">'+d[5]+'</div></div><div class="foot" style="color:#3cf57a">'+d[6]+'</div>';}
 else{h+='<div class="a">'+d[4]+'</div><div class="p">'+d[5]+'</div></div><div class="foot">'+d[6]+(d[6].includes('netlify')?'':' 👇')+'</div>';}
 document.getElementById('f').innerHTML=h;
 </script></body></html>
