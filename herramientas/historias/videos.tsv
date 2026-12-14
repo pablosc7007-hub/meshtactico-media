@@ -1,0 +1,16 @@
+2026-12-14-1330	{"seed": 375, "k": "Legal", "h": "Sin licencia en España", "p": "Usa la banda libre de 868 MHz. No necesitas licencia ni pagar cuotas a nadie.", "f": "Más en el perfil 👆"}
+2026-12-14-2020	{"seed": 412, "k": "La regla", "h": "Elige bien la región", "p": "Configura la región EU_868. Así el nodo respeta la potencia y el tiempo de emisión permitidos en Europa.", "f": "Haz captura 📸"}
+2026-12-15-1330	{"seed": 449, "k": "Diferencia", "h": "Dos formas de mover un mensaje", "p": "Meshtastic: todos los nodos reenvían. MeshCore: solo los repetidores fijos, siguiendo rutas.", "f": "Más en el perfil 👆"}
+2026-12-15-2020	{"seed": 486, "k": "Cuál elegir", "h": "Si os movéis, Meshtastic", "p": "Para monte, airsoft o salidas en grupo, Meshtastic. Para una red fija de barrio con repetidores, MeshCore tiene sentido.", "f": "Haz captura 📸"}
+2026-12-16-1330	{"seed": 523, "k": "Error típico", "h": "Nunca lo enciendas sin antena", "p": "Emitir sin antena puede dañar la radio del nodo. Primero la antena, luego el botón.", "f": "Más en el perfil 👆"}
+2026-12-16-2020	{"seed": 560, "k": "Consejo", "h": "Actualiza el firmware", "p": "Desde flasher.meshtastic.org, con el cable USB. Cada versión corrige fallos y añade funciones.", "f": "Haz captura 📸"}
+2026-12-17-1330	{"seed": 597, "k": "Dato", "h": "El nodo no necesita el móvil", "p": "El T-Echo tiene GPS y pantalla propios. Sigue mandando tu posición aunque el móvil esté apagado.", "f": "Más en el perfil 👆"}
+2026-12-17-2020	{"seed": 634, "k": "Consejo", "h": "Batería para días", "p": "La pantalla de tinta electrónica casi no gasta. Si espacias el envío de posición, la batería dura mucho más.", "f": "Haz captura 📸"}
+2026-12-18-1330	{"seed": 671, "k": "ATAK en una frase", "h": "Un mapa táctico en el móvil", "p": "Ves a tu equipo, marcas puntos y compartes rutas. Con Meshtastic, sin cobertura.", "f": "Más en el perfil 👆"}
+2026-12-18-2020	{"seed": 708, "k": "Cómo se conecta", "h": "ATAK + Meshtastic", "p": "ATAK en Android, el plugin de Meshtastic y tu nodo por Bluetooth. Las posiciones del equipo salen en el mapa.", "f": "Haz captura 📸"}
+2026-12-19-1330	{"seed": 745, "k": "En la nieve", "h": "El frío vacía la batería", "p": "Lleva el nodo en un bolsillo interior, no en la mochila. Con frío la batería dura bastante menos.", "f": "Más en el perfil 👆"}
+2026-12-19-2020	{"seed": 782, "k": "Consejo", "h": "Uno en la chaqueta de los críos", "p": "Lo ves en el mapa aunque no tenga móvil ni cobertura en la pista.", "f": "Haz captura 📸"}
+2026-12-20-1330	{"seed": 819, "k": "Hack", "h": "Un repetidor fijo amplía la malla", "p": "Un nodo en un alto, con placa solar, repite los mensajes de todos de día y de noche.", "f": "Más en el perfil 👆"}
+2026-12-20-2020	{"seed": 856, "k": "Consejo", "h": "Altura y sol", "p": "Placa mirando al sur (en España) y antena por encima de tejados y árboles. Eso pesa más que el aparato.", "f": "Haz captura 📸"}
+2026-12-21-1330	{"seed": 893, "k": "Antes de regalarlo", "h": "Hacen falta dos", "p": "Un nodo solo no habla con nadie. Para un grupo, uno por persona.", "f": "Más en el perfil 👆"}
+2026-12-21-2020	{"seed": 930, "k": "Para regalar", "h": "Llega configurado", "p": "Lo enciendes y ya habla con el otro, sin tocar ninguna opción. Pídelo con tiempo para Navidad.", "f": "meshtactico.netlify.app"}
