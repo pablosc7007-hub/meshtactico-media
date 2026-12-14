@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:F;src:url(fira-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:F;src:url(fira-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:F;src:url(fira-sans-latin-800-normal.woff2);font-weight:800}
+body{margin:0}
+.f{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:F;color:#e9efe9;background:radial-gradient(ellipse at 50% 38%,#0d2a17 0%,#04110a 55%,#020604 100%)}
+svg{position:absolute;inset:0;opacity:.35}
+.brand{position:absolute;top:150px;left:80px;color:#3cf57a;font-weight:700;font-size:34px}
+.n{position:absolute;top:150px;right:80px;color:#9fb5a5;font-weight:700;font-size:34px}
+.c{position:absolute;left:80px;right:80px;top:330px}
+.k{font-weight:700;font-size:40px;letter-spacing:3px;text-transform:uppercase;color:#3cf57a}
+.k.am{color:#ffb23e}
+.a{font-weight:800;font-size:92px;line-height:1.04;margin-top:26px;color:#3cf57a;text-shadow:0 0 60px rgba(60,245,122,.5)}
+.p{font-weight:500;font-size:46px;line-height:1.32;color:#c8d6cb;margin-top:40px}
+.p b{color:#e9efe9;font-weight:700}
+.t{margin-top:44px;border:3px solid #2a5a3a;border-radius:28px;overflow:hidden}
+.r{display:flex;justify-content:space-between;align-items:center;padding:24px 34px;border-top:2px solid #173a24;font-size:42px}
+.r:first-child{border-top:none}
+.r span{color:#9fb5a5;font-weight:500}
+.r b{color:#3cf57a;font-weight:800;font-family:F}
+.r b.no{color:#ffb23e}
+.sub{font-weight:500;font-size:36px;color:#9fb5a5;margin-top:26px}
+.foot{position:absolute;left:80px;right:80px;bottom:300px;text-align:center;font-weight:700;font-size:44px;color:#e9efe9;line-height:1.3}
+.src{position:absolute;left:80px;right:80px;bottom:220px;text-align:center;font-weight:500;font-size:30px;color:#7f9585}
+</style></head><body><div class="f" id="f"></div><script>
+const S={
+1:`<div class="n">1/3</div><div class="c"><div class="k am">Corrección</div>
+<div class="a">En España la malla no va en LongFast.</div>
+<div class="p">Os dije que para uniros a la malla bastaba con el ajuste de fábrica. <b>Me equivoqué.</b> Me lo habéis dicho por privado y tenéis razón.</div>
+<div class="p">Casi toda la malla española usa <b>SFNarrow</b>, una configuración propia de la comunidad. Con LongFast tu nodo no oye a nadie de ella.</div></div>
+<div class="foot">Te dejo los ajustes exactos 👉</div>`,
+2:`<div class="n">2/3</div><div class="c"><div class="k">Ajustes LoRa · SFNarrow</div>
+<div class="sub">App Meshtastic › Configuración › LoRa</div>
+<div class="t">
+<div class="r"><span>Región</span><b>EU_868</b></div>
+<div class="r"><span>Usar preset</span><b class="no">Desactivado</b></div>
+<div class="r"><span>Ancho de banda</span><b>62</b></div>
+<div class="r"><span>Spreading factor</span><b>7</b></div>
+<div class="r"><span>Coding rate</span><b>5</b></div>
+<div class="r"><span>Frecuencia (override)</span><b>869.618</b></div>
+<div class="r"><span>Saltos (hop limit)</span><b>4 o menos</b></div>
+<div class="r"><span>Override duty cycle</span><b class="no">NO</b></div>
+</div>
+<div class="p" style="font-size:40px">Lo del duty cycle no es opcional: saltártelo es ilegal y satura la malla.</div></div>
+<div class="foot">Haz captura 📸</div><div class="src">Fuente: guía de configuración de meshtastic.es</div>`,
+3:`<div class="n">3/3</div><div class="c"><div class="k">Canales</div>
+<div class="t">
+<div class="r"><span>Canal 0 · nombre</span><b>SFNarrow</b></div>
+<div class="r"><span>Canal 0 · clave</span><b>AQ==</b></div>
+</div>
+<div class="p">Si quieres formar parte de la malla, deja <b>SFNarrow como canal 0</b>: por ahí viaja la telemetría y es como te ven los demás. Ubicación precisa, apagada.</div>
+<div class="p">Lo de tu equipo, en un <b>canal privado con tu propia clave</b>. Eso sigue igual.</div>
+<div class="p">Ojo: alguna zona sigue en MediumFast. Antes de cambiar, mira qué usa tu provincia en <b>meshtastic.es</b>.</div></div>
+<div class="foot">Gracias por avisar. Así se aprende 🤝</div>`};
+let s='<svg width="1080" height="1920">';for(let i=0;i<26;i++){let y=80+i*72,p=`M-20 ${y}`;for(let x=0;x<=1100;x+=60){p+=` L${x} ${(y+Math.sin(x/170+i*.7)*38+Math.sin(x/61+i)*9).toFixed(1)}`}s+=`<path d="${p}" fill="none" stroke="#2fbf63" stroke-width="2"/>`}s+='</svg>';
+document.getElementById('f').innerHTML=s+'<div class="brand">MESHTACTICO</div>'+S[location.hash.slice(1)];
+</script></body></html>
