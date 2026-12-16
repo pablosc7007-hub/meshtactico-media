@@ -33,7 +33,7 @@ function draw(t){ // t seconds
  // text panel with reveal
  const a=Math.min(1,Math.max(0,(t-0.4)/0.6)),oy=(1-a)*60;x.globalAlpha=a;
  x.fillStyle='rgba(2,10,5,.94)';x.strokeStyle='#3cf57a';x.lineWidth=3;
- const hl=wrap(d.h,860,'800 88px F'),pl=wrap(d.p,860,'500 46px F');const H=70+hl.length*94+30+pl.length*60+40;const top=1140+oy;
+ const hl=wrap(d.h,860,'800 88px F'),pl=wrap(d.p,860,'500 46px F');const H=70+hl.length*94+30+pl.length*60+75;const top=1140+oy;
  x.beginPath();x.roundRect(60,top,960,H,34);x.fill();x.stroke();
  x.fillStyle='#3cf57a';x.font='700 36px F';x.fillText(d.k.toUpperCase(),110,top+70);
  x.font='800 88px F';x.shadowColor='rgba(60,245,122,.5)';x.shadowBlur=30;hl.forEach((l,i)=>x.fillText(l,110,top+160+i*94));x.shadowBlur=0;
