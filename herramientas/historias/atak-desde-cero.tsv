@@ -5,3 +5,5 @@ atak0-4	{"seed":1312,"k":"ATAK desde cero · 4/6","h":"Pon tu callsign","p":"Se 
 atak0-5	{"seed":1349,"k":"ATAK desde cero · 5/6","h":"Mete mapas buenos","p":"Busca ATAK-Maps en el navegador y pulsa Add all maps. Tendrás varias capas de mapa para elegir.","f":"Más en el perfil 👆"}
 atak0-6	{"seed":1386,"k":"ATAK desde cero · 6/6","h":"¿Y tu equipo?","p":"Ya te ves en el mapa, pero tu equipo no sale. En la parte 2 lo conectamos a un nodo LoRa.","f":"¿Necesitas asesoramiento? Escríbeme 💬"}
 2026-12-19-2020	{"seed":1423,"k":"ATAK desde cero","h":"Qué necesitas para la parte 2","p":"Un nodo Meshtastic con firmware 2.8 o superior y la app Meshtastic 2.8 o superior. Ya no hace falta plugin.","f":"Haz captura 📸"}
+2026-12-20-1330	{"seed":1460,"k":"ATAK desde cero","h":"Saca el paquete de conexión","p":"En la app Meshtastic: Ajustes › Avanzado › TAK Server. Exporta el paquete .zip y guárdalo en el móvil.","f":"Más en el perfil 👆"}
+2026-12-20-2020	{"seed":1497,"k":"ATAK desde cero","h":"Mete el .zip en ATAK","p":"En ATAK, menú › Import › Local SD y elige el .zip que exportaste. Se conecta solo a tu nodo.","f":"Haz captura 📸"}
