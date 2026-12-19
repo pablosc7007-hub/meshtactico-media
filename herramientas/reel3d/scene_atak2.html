@@ -102,7 +102,7 @@ for (let i = 0; i < p.count; i++) {
 }
 tg.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
 // ================= ATAK DESDE CERO · PARTE 2 =================
-const SP = 1.10;
+const SP = 1.07;
 const S = x => x / SP;
 const terrainMat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .95, metalness: 0 });
 terrainMat.uniforms = { uLineCol: { value: new THREE.Vector3(.06, .75, .22) } };
