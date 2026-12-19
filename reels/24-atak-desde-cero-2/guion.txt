@@ -1,0 +1,9 @@
+Ya te ves en ATAK… pero tu equipo no sale. ATAK desde cero. Parte dos.
+Necesitas un nodo Meshtastic con firmware 2.8 o superior, y la app Meshtastic actualizada.
+El plugin antiguo ya no funciona: no lo instales.
+En la app, pon el rol del nodo en TAK.
+Luego: Ajustes, Avanzado, TAK Server. Actívalo y exporta el paquete zip.
+Abre ATAK: menú, Import, Local SD, y elige ese zip. Se conecta solo.
+Activa Mesh to CoT y verás en el mapa todos los nodos de tu malla.
+Ahora marca un punto… y le aparece a todo tu equipo. Sin cobertura.
+Sígueme, y si necesitas asesoramiento, escríbeme.
