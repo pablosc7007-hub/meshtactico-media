@@ -7,3 +7,5 @@ atak0-6	{"seed":1386,"k":"ATAK desde cero · 6/6","h":"¿Y tu equipo?","p":"Ya t
 2026-12-19-2020	{"seed":1423,"k":"ATAK desde cero","h":"Qué necesitas para la parte 2","p":"Un nodo Meshtastic con firmware 2.8 o superior y la app Meshtastic 2.8 o superior. Ya no hace falta plugin.","f":"Haz captura 📸"}
 2026-12-20-1330	{"seed":1460,"k":"ATAK desde cero","h":"Saca el paquete de conexión","p":"En la app Meshtastic: Ajustes › Avanzado › TAK Server. Exporta el paquete .zip y guárdalo en el móvil.","f":"Más en el perfil 👆"}
 2026-12-20-2020	{"seed":1497,"k":"ATAK desde cero","h":"Mete el .zip en ATAK","p":"En ATAK, menú › Import › Local SD y elige el .zip que exportaste. Se conecta solo a tu nodo.","f":"Haz captura 📸"}
+2026-12-21-1330	{"seed":1534,"k":"ATAK desde cero","h":"Pon el nodo en rol TAK","p":"En la app Meshtastic: Ajustes › Dispositivo › Rol › TAK. El nodo se optimiza para ATAK y no gasta aire en lo que no necesitas.","f":"Más en el perfil 👆"}
+2026-12-21-2020	{"seed":1571,"k":"ATAK desde cero","h":"¿Por qué LoRa?","p":"Funciona sin cobertura y sin SIM. Tu equipo sigue en el mapa de ATAK aunque no haya red móvil.","f":"Haz captura 📸"}
