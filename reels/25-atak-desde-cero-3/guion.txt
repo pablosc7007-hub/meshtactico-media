@@ -1,0 +1,6 @@
+Ya ves a tu equipo en ATAK. Ahora, a hablar con él. ATAK desde cero. Parte tres.
+Toca a un compañero en el mapa y pulsa el chat. El mensaje viaja por la malla LoRa, sin cobertura.
+¿Para todos? Usa All Chat Rooms y le llega a todo el equipo.
+Traza una ruta y compártela. A los demás les llega como un zip en Descargas: lo importan en ATAK y la ven en el mapa.
+Y para el coche o el material: un nodo con GPS y rol TAK Tracker manda su posición él solo, sin móvil.
+Sígueme, y si necesitas asesoramiento, escríbeme.
