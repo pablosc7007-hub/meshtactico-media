@@ -11,3 +11,5 @@ atak0-6	{"seed":1386,"k":"ATAK desde cero · 6/6","h":"¿Y tu equipo?","p":"Ya t
 2026-12-21-2020	{"seed":1571,"k":"ATAK desde cero","h":"¿Por qué LoRa?","p":"Funciona sin cobertura y sin SIM. Tu equipo sigue en el mapa de ATAK aunque no haya red móvil.","f":"Haz captura 📸"}
 2026-12-22-1330	{"seed":1608,"k":"ATAK desde cero","h":"Mapas sin cobertura","p":"Capas de mapa › elige una fuente online › icono de descarga. Marca la zona y el nivel de zoom, y queda guardada en el móvil.","f":"Más en el perfil 👆"}
 2026-12-22-2020	{"seed":1645,"k":"ATAK desde cero","h":"Avisos con geocercas","p":"Dibuja una zona en el mapa y actívala como geocerca. ATAK te avisa cuando alguien de tu equipo entra o sale.","f":"Haz captura 📸"}
+2026-12-23-1330	{"seed":1682,"k":"ATAK desde cero","h":"¿Desde dónde te ven?","p":"Carga los datos de elevación de tu zona y usa Viewshed en un punto. En verde, lo que se ve desde ahí. En rojo, lo que queda tapado.","f":"Más en el perfil 👆"}
+2026-12-23-2020	{"seed":1719,"k":"ATAK desde cero","h":"Marca un punto y compártelo","p":"Coloca un marcador en el mapa, ábrelo y pulsa Send. Eliges a quién va y le aparece en su mapa.","f":"Haz captura 📸"}
