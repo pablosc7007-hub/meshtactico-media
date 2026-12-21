@@ -1,0 +1,6 @@
+¿Escribes por ATAK y el mensaje no llega? No eres tú. Te explico por qué.
+Por la malla, ATAK no manda un mensaje directo de verdad: lo envía a todos y solo lo abre tu compañero.
+Y no hay confirmación de entrega: si se pierde por el camino, no te enteras.
+Además, cada paquete tiene un límite de doscientos veinticinco bytes. Si el mensaje es muy largo, no cabe y se descarta.
+Tres trucos. Uno: mensajes cortos. Dos: todos los nodos con firmware dos punto ocho, en el mismo canal. Tres: para algo crítico, usa el mensaje directo de la app Meshtastic. Ese sí confirma.
+Sígueme, y si necesitas asesoramiento, escríbeme.
